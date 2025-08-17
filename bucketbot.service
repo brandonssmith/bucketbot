@@ -1,0 +1,36 @@
+[Unit]
+Description=Bucket Bot Follow Bot Service
+After=network.target i2c-dev.service
+Wants=i2c-dev.service
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/bucketbot
+ExecStart=/usr/bin/python3 /home/pi/bucketbot/follow_bot_with_process_control.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# GPIO access
+SupplementaryGroups=gpio
+
+# Environment variables
+Environment=PYTHONPATH=/home/pi/bucketbot
+Environment=DISPLAY=:0
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/log /tmp
+
+# Process management
+KillMode=mixed
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

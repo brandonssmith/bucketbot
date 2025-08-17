@@ -1,0 +1,48 @@
+# Bucket Bot Hardware Configuration
+# Raspberry Pi 3 B+ GPIO Pin Assignment
+
+## Camera
+- USB webcam or Pi Camera (compatible with OpenCV)
+
+## Motors
+- L298N or similar motor driver
+- Left Motor: GPIO 17 (BCM 17)
+- Right Motor: GPIO 18 (BCM 18)
+- Left Motor PWM: GPIO 27 (BCM 27) - Speed control
+- Right Motor PWM: GPIO 22 (BCM 22) - Speed control
+
+## Control Buttons
+- START Button: GPIO 23 (BCM 23) - Begin training mode
+- PAUSE Button: GPIO 25 (BCM 25) - Pause/Continue operation
+- SHUTDOWN Button: GPIO 26 (BCM 26) - System shutdown
+
+## Audio Feedback
+- Piezo Buzzer: GPIO 24 (BCM 24) - Audio feedback and status
+
+## LIDAR Sensor
+- LIDAR-Lite v3 connected via I2C
+- I2C Bus: 1 (default)
+- I2C Address: 0x62
+- SDA: GPIO 2 (BCM 2)
+- SCL: GPIO 3 (BCM 3)
+- Power: 5V
+- Ground: GND
+
+## Power Requirements
+- Raspberry Pi 3 B+: 5V, 2.5A minimum
+- Motors: 12V (via motor driver)
+- LIDAR: 5V (from Pi or separate supply)
+
+## Physical Layout
+- All GPIO pins use BCM numbering
+- Buttons require pull-up resistors (internal pull-ups enabled in software)
+- Motor driver should have proper power isolation from Pi
+- LIDAR should be mounted for clear forward view
+- Camera should be positioned for optimal person detection
+
+## Notes
+- GPIO 23 was previously used for training trigger
+- New buttons added for process control (GPIO 25, 26)
+- All buttons use internal pull-up resistors
+- Motor control is separate from process control GPIO
+- LIDAR integration is now direct I2C (no more file I/O)
